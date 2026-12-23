@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогодний календарь</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <!-- Снежинки -->
+    <div class="snow" id="snow"></div>
+
+    <!-- Основная страница -->
+    <main class="calendar">
+
+        <!-- Музыкальное управление -->
+        <div class="music-panel">
+
+            <button id="musicButton" class="music-button" aria-label="Включить или выключить музыку">
+                ♫
+            </button>
+
+            <input
+                type="range"
+                id="volumeControl"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.5"
+                aria-label="Громкость"
+            >
+
+        </div>
+
+        <!-- Календарные окошки -->
+        <div class="calendar-grid">
+
+            <button class="day" data-day="24">24</button>
+            <button class="day" data-day="25">25</button>
+            <button class="day" data-day="26">26</button>
+            <button class="day" data-day="27">27</button>
+
+            <button class="day" data-day="28">28</button>
+            <button class="day" data-day="29">29</button>
+            <button class="day" data-day="30">30</button>
+            <button class="day" data-day="31">31</button>
+
+        </div>
+
+    </main>
+
+    <!-- Основная музыка -->
+    <audio id="backgroundMusic" loop>
+        <source src="images/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Окно с новогодней открыткой -->
+    <div class="day-modal" id="dayModal">
+
+        <div class="modal-content">
+
+            <button class="close-modal" id="closeModal" aria-label="Закрыть">
+                ×
+            </button>
+
+     <div class="postcard">
+
+    <img id="modalImage" src="" alt="Новогодняя открытка">
+
+    <div class="postcard-text">
+        <h2 id="modalTitle"></h2>
+        <p id="modalWish"></p>
+    </div>
+
+</div>
+
+<!-- Видео для финальной открытки -->
+<div id="videoLayer" class="video-layer">
+    <video id="finalVideo"
+           muted
+           playsinline
+           preload="auto">
+        <source src="images/video/day31.mp4" type="video/mp4">
+    </video>
+</div>
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,546 @@
+
+/* =====================================
+   НОВОГОДНИЙ КАЛЕНДАРЬ
+   Основное оформление
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: #142b42;
+    color: #8f2923;
+}
+
+/* =====================================
+   ФОНОВАЯ ОТКРЫТКА
+===================================== */
+
+.calendar {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    background-image: url("images/background.jpg");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    background-color: #ead8b8;
+    overflow: hidden;
+}
+
+/* =====================================
+   МУЗЫКАЛЬНАЯ ПАНЕЛЬ
+===================================== */
+
+.music-panel {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    left: auto;
+    top: auto;
+
+    z-index: 30;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 10px 16px;
+
+    background: rgba(248, 232, 197, 0.92);
+    border: 2px solid #a66b35;
+    border-radius: 30px;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Кнопка музыки */
+
+.music-button {
+    width: 42px;
+    height: 42px;
+
+    border: 2px solid #9a3027;
+    border-radius: 50%;
+
+    background: #9a3027;
+    color: #fff1d3;
+
+    font-size: 24px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.music-button:hover {
+    transform: scale(1.1);
+    background: #b64a36;
+}
+
+/* Ползунок громкости */
+
+#volumeControl {
+    width: 120px;
+    cursor: pointer;
+    accent-color: #9a3027;
+}
+
+/* =====================================
+   КАЛЕНДАРНАЯ СЕТКА
+===================================== */
+
+.calendar-grid {
+    position: absolute;
+
+    top: 33%;
+    right: 12%;
+
+    width: 34%;
+    max-width: 530px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(7px, 1vw, 14px);
+
+    z-index: 5;
+}
+
+/* Календарные окошки */
+
+.day {
+    aspect-ratio: 1 / 1.05;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    border: 2px solid #a94b30;
+    border-radius: 7px;
+
+    background: linear-gradient(145deg, #fff1cf, #ecd3a5);
+
+    color: #96352b;
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 3vw, 44px);
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.25),
+        inset 0 0 0 4px rgba(255, 255, 255, 0.35);
+
+    transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+
+/* Декоративная снежинка */
+
+.day::before {
+    content: "❄";
+
+    position: absolute;
+    top: 7px;
+    left: 9px;
+
+    font-size: clamp(10px, 1.3vw, 19px);
+    color: #a33b2d;
+}
+
+/* Нижние декоративные звёздочки */
+
+.day::after {
+    content: "✦";
+
+    position: absolute;
+    bottom: 5px;
+    right: 8px;
+
+    font-size: clamp(10px, 1.3vw, 18px);
+    color: #a33b2d;
+}
+
+/* Наведение */
+
+.day:hover {
+    transform: translateY(-5px) scale(1.04);
+
+    background: #fff4d9;
+
+    box-shadow:
+        0 8px 16px rgba(0, 0, 0, 0.3),
+        0 0 12px rgba(255, 224, 151, 0.8);
+}
+
+/* Нажатие */
+
+.day:active {
+    transform: scale(0.96);
+}
+
+/* =====================================
+   СНЕГ
+===================================== */
+
+.snow {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+    overflow: hidden;
+
+    z-index: 50;
+}
+
+/* Одна снежинка */
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+
+    color: white;
+    opacity: 0.85;
+
+    user-select: none;
+    pointer-events: none;
+
+    animation-name: snowfall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+/* Движение снега */
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0, -30px, 0) rotate(0deg);
+    }
+
+    100% {
+        transform: translate3d(60px, 110vh, 0) rotate(360deg);
+    }
+}
+
+/* =====================================
+
+/* =====================================
+   ПОЛНОЭКРАННАЯ ОТКРЫТКА
+===================================== */
+
+.day-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(12, 25, 35, 0.94);
+    z-index: 40;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.day-modal.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0.97);
+    transition: transform 0.35s ease;
+}
+
+.day-modal.active .modal-content {
+    transform: scale(1);
+}
+
+.close-modal {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #9a3027;
+    border-radius: 50%;
+    background: #9a3027;
+    color: #fff1d3;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 60;
+}
+
+.postcard {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.postcard img {
+    display: block;
+    width: 100%;
+    height: calc(100% - 125px);
+    object-fit: contain;
+}
+
+.postcard-text {
+    width: 100%;
+    flex-shrink: 0;
+    text-align: center;
+    color: #fff1d3;
+    padding: 5px 10px;
+}
+
+.postcard-text h2 {
+    display: none;
+}
+
+.postcard-text p {
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: clamp(6px, 2vw, 18px);
+    margin-top: 8px;
+}
+
+.countdown-item {
+    min-width: 65px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #9a3027;
+    color: #fff1d3;
+    text-align: center;
+}
+
+.countdown-number {
+    display: block;
+    font-size: clamp(22px, 4vw, 36px);
+    font-weight: bold;
+}
+
+.countdown-label {
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .modal-content {
+        padding: 8px;
+    }
+
+    .postcard img {
+        height: calc(100% - 115px);
+    }
+
+    .close-modal {
+        top: 10px;
+        right: 10px;
+        width: 36px;
+        height: 36px;
+        font-size: 24px;
+    }
+
+    .countdown-item {
+        min-width: 55px;
+        padding: 6px;
+    }
+
+    .countdown-label {
+        font-size: 10px;
+    }
+}
+
+/* =====================================
+   ПЛАНШЕТ
+===================================== */
+
+@media (max-width: 900px) {
+
+    .calendar-grid {
+        width: 48%;
+        right: 3%;
+        top: 34%;
+        gap: 10px;
+    }
+
+    .day {
+        font-size: clamp(22px, 5vw, 42px);
+    }
+
+    .music-panel {
+        top: 15px;
+        left: 15px;
+    }
+}
+
+/* =====================================
+   ТЕЛЕФОН
+===================================== */
+
+@media (max-width: 600px) {
+
+    .calendar {
+        background-position: center;
+    }
+
+    .music-panel {
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+
+        padding: 7px 12px;
+        gap: 10px;
+    }
+
+    .music-button {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+    }
+
+    #volumeControl {
+        width: 100px;
+    }
+
+    .calendar-grid {
+        top: auto;
+        bottom: 5%;
+
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+
+        width: 88%;
+        max-width: 420px;
+
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    .day {
+        aspect-ratio: 1 / 1.05;
+        font-size: clamp(22px, 7vw, 34px);
+    }
+
+    .day::before {
+        font-size: 11px;
+    }
+
+    .day::after {
+        font-size: 11px;
+    }
+
+    /* Окно открытки на телефоне */
+
+    .day-modal {
+        padding: 10px;
+    }
+
+    .modal-content {
+        width: 100%;
+        max-height: 92vh;
+        padding: 10px;
+    }
+
+    .postcard img {
+        max-height: 65vh;
+    }
+
+    .close-modal {
+        width: 34px;
+        height: 34px;
+        font-size: 25px;
+    }
+
+    .postcard-text {
+        padding: 5px 8px 10px;
+    }
+}
+/* =====================================
+   ВИДЕО ФИНАЛЬНОЙ ОТКРЫТКИ
+===================================== */
+
+.video-layer {
+    position: fixed;
+    display: none;
+
+    z-index: 55;
+
+    overflow: hidden;
+    background: #000;
+
+    /* Закруглённые углы экрана телевизора */
+    border-radius: 12% / 10%;
+}
+
+.video-layer.active {
+    display: block;
+}
+
+.video-layer video {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+/* Разворачивание видео на весь экран */
+
+.video-layer.expanded {
+    top: 0 !important;
+    left: 0 !important;
+
+    width: 100vw !important;
+    height: 100vh !important;
+
+    border-radius: 0;
+
+    transition:
+        top 0.8s ease,
+        left 0.8s ease,
+        width 0.8s ease,
+        height 0.8s ease,
+        border-radius 0.8s ease;
+}
